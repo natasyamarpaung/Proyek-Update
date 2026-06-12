@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<!--
+    ============================================================
+    SportHub Arena - Welcome Page
+    ============================================================
+    Referensi Utama:
+    [1] T. A. Felke-Morris, Web Development And Design Foundations
+        With HTML5, 10th Edition, Pearson, 2019.
+        - Bab 2: HTML Basics (struktur dokumen, elemen semantik)
+        - Bab 3: CSS (external stylesheet, selector, properties)
+        - Bab 4: Visual Elements & Graphics
+        - Bab 14: Responsive Design (viewport meta, media queries)
+
+    Referensi Pendukung:
+    [2] Responsive Web Design With Bootstrap, Edisi 1, Andi, 2016.
+        - Konsep layout responsif & media query
+    [3] MDN JavaScript Guide, Mozilla, 2023.
+        https://developer.mozilla.org/en-US/docs/Web/JavaScript/
+    [4] W3Schools HTML Reference: https://www.w3schools.com/html/
+    ============================================================
+-->
+
+<head>
+    <!-- Meta charset & viewport - Felke-Morris Bab 2 & 14 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SportHub Arena - Platform booking lapangan olahraga terbaik di Medan">
+    <title>SportHub Arena - Welcome</title>
+
+    <!-- External CSS - Prinsip separation of concerns [1] Bab 3 -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        rel="stylesheet">
+</head>
+
+<body class="welcome-page">
+
+    <!--
+        Input checkbox CSS-only trick untuk mobile menu toggle
+        Referensi: Felke-Morris Bab 3 (CSS sibling selector)
+    -->
+    <input type="checkbox" id="menu-toggle" hidden>
+
+    <!-- Slideshow background -->
+    <div class="bg-slideshow">
+        <div class="bg-slide active"
+            style="background-image:url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1920&q=80');">
+        </div>
+        <div class="bg-slide"
+            style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1920&q=80');">
+        </div>
+        <div class="bg-slide"
+            style="background-image:url('https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=1920&q=80');">
+        </div>
+        <div class="bg-slide"
+            style="background-image:url('https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=1920&q=80');">
+        </div>
+        <div class="overlay"></div>
+    </div>
+
+    <!-- =====================================================
+         NAVBAR - Elemen <nav> HTML5 Semantik
+         Referensi: Felke-Morris Bab 2 (Semantic HTML Elements)
+    ===================================================== -->
+    <nav class="navbar" aria-label="Navigasi Utama">
+        <div class="nav-brand">
+            <!--
+                Atribut alt pada <img> wajib untuk aksesibilitas
+                Referensi: Felke-Morris Bab 4 & Bab 11
+            -->
+            <a href="welcome.html"
+                style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;"
+                aria-label="SportHub Arena - Beranda">
+                <img src="logo.png"
+                    alt="SportHub Arena Logo"
+                    width="50">
+            </a>
+        </div>
+
+        <!-- Nav links - Felke-Morris Bab 2 (Anchor elements) -->
+        <div class="nav-links">
+            <a href="welcome.html" class="active">Home</a>
+            <a href="home.html">Fields</a>
+            <a href="reservasi.html">Reservasi</a>
+            <a href="home.html">Jadwal</a>
+            <a href="home.html">Promo</a>
+        </div>
+
+        <div class="nav-actions">
+            <!--
+                Hamburger: label terhubung ke #menu-toggle checkbox
+                Referensi: Felke-Morris Bab 8 (label & input relation)
+            -->
+            <label class="hamburger" for="menu-toggle" aria-label="Buka Menu Navigasi">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </label>
+        </div>
+    </nav>
+
+    <!-- Mobile dropdown menu - Felke-Morris Bab 3 (CSS sibling selector) -->
+    <div class="mobile-menu" role="navigation" aria-label="Menu Mobile">
+        <a href="welcome.html">Home</a>
+        <a href="home.html">Fields</a>
+        <a href="reservasi.html">Reservasi</a>
+        <a href="home.html">Lokasi</a>
+        <a href="home.html">Promo</a>
+        <a href="home.html">Start</a>
+    </div>
+
+    <!-- =====================================================
+         HERO SECTION
+         Referensi: Felke-Morris Bab 2 (div & semantic layout)
+    ===================================================== -->
+    <div class="hero-content">
+        <span class="badge-label animate-fadein">
+            🏆 Elite Sports Experience
+        </span>
+
+        <h1 class="hero-title animate-slideup">
+            Welcome to <br>
+            <span class="text-green">
+                SportHub Arena
+            </span>
+        </h1>
+
+        <p class="hero-desc animate-slideup delay-1">
+            Dominate the game di fasilitas terbaik Medan.<br>Dari lapangan futsal hingga arena premium,<br>kemenangan dimulai dari sini.
+        </p>
+
+        <!-- BUTTONS - Felke-Morris Bab 2 (anchor elements as buttons) -->
+        <div class="hero-buttons animate-slideup delay-2">
+            <a href="home.html" class="btn-primary">
+                <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                Start Booking
+            </a>
+            <a href="home.html" class="btn-outline">
+                <i class="fas fa-clock" aria-hidden="true"></i>
+                Lihat Jadwal
+            </a>
+        </div>
+
+        <!-- STATS - Felke-Morris Bab 2 (div grouping) -->
+        <div class="hero-stats animate-fadein delay-3">
+            <div class="stat-item">
+                <i class="fas fa-futbol" aria-hidden="true"></i>
+                <div>
+                    <strong>12 Lapangan</strong>
+                    <span>Futsal &amp; Football</span>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <i class="fas fa-clock" aria-hidden="true"></i>
+                <div>
+                    <strong>24/7 Akses</strong>
+                    <span>Main Kapan Saja</span>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <i class="fas fa-shower" aria-hidden="true"></i>
+                <div>
+                    <strong>Elite Lounge</strong>
+                    <span>Fasilitas Mewah</span>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <i class="fas fa-mug-hot" aria-hidden="true"></i>
+                <div>
+                    <strong>Cafe Arena</strong>
+                    <span>Isi Tenaga</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TICKER - running text informasi -->
+    <div class="ticker-bar" aria-label="Informasi terkini">
+        <div class="ticker-content">
+            <span>🏆 TOURNAMENT: MEDAN FUTSAL CUP 2026 - DAFTAR SEKARANG</span>
+            <span class="dot" aria-hidden="true">•</span>
+            <span>🟢 LAPANGAN 4: TERSEDIA UNTUK BOOKING</span>
+            <span class="dot" aria-hidden="true">•</span>
+            <span>🆕 ARENA BARU DI JALAN SETIABUDI BULAN DEPAN</span>
+            <span class="dot" aria-hidden="true">•</span>
+            <span>🎉 PROMO: DISKON 20% SLOT PAGI (06:00 - 10:00)</span>
+        </div>
+    </div>
+
+    <!-- FAB WhatsApp -->
+    <div class="fab-container">
+        <a class="fab-btn"
+            href="https://wa.me/628123456789"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hubungi kami via WhatsApp">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        </a>
+        <span class="fab-tooltip" aria-hidden="true">
+            Chat Support
+        </span>
+    </div>
+
+    <!--
+        Script ditempatkan sebelum </body> agar DOM sudah termuat
+        Referensi: Felke-Morris Bab 15
+        MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/
+    -->
+    <script>
+        /*
+         * Slideshow Background Otomatis
+         * Referensi: MDN - setInterval, classList [3]
+         * Felke-Morris Bab 15 & 16: JavaScript for Web
+         */
+        (function () {
+            /* Ambil semua slide menggunakan querySelectorAll - MDN DOM [3] */
+            var slides = document.querySelectorAll(".bg-slide");
+            var currentIndex = 0;
+
+            /* setInterval untuk ganti slide setiap 4 detik - MDN [3] */
+            setInterval(function () {
+                /* Hapus class active dari slide saat ini */
+                slides[currentIndex].classList.remove("active");
+
+                /* Hitung indeks slide berikutnya dengan modulo */
+                currentIndex = (currentIndex + 1) % slides.length;
+
+                /* Tambahkan class active ke slide berikutnya */
+                slides[currentIndex].classList.add("active");
+            }, 4000);
+        }());
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<!--
+    ============================================================
+    SportHub Arena - Halaman Daftar Lapangan
+    ============================================================
+    Referensi Utama:
+    [1] T. A. Felke-Morris, Web Development And Design Foundations
+        With HTML5, 10th Edition, Pearson, 2019.
+        - Bab 2: HTML Basics & Semantic Elements (nav, main, section,
+                 article, footer, h1-h4, p, a, img)
+        - Bab 3: CSS (external stylesheet)
+        - Bab 4: Visual Elements (img, alt attribute wajib)
+        - Bab 11: Web Accessibility (ARIA, semantic tags, alt)
+        - Bab 14: Responsive Design
+
+    Referensi Pendukung:
+    [2] Responsive Web Design With Bootstrap, Edisi 1, Andi, 2016.
+    [3] MDN JavaScript Guide, Mozilla, 2023.
+        https://developer.mozilla.org/en-US/docs/Web/JavaScript/
+    [4] W3Schools HTML Reference: https://www.w3schools.com/html/
+    ============================================================
+-->
+
+<head>
+    <!-- Meta charset & viewport wajib - Felke-Morris Bab 2 & 14 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daftar lapangan olahraga tersedia di SportHub Arena Medan">
+    <title>SportHub Arena - Lapangan</title>
+
+    <!-- External CSS - Felke-Morris Bab 3 -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        rel="stylesheet">
+</head>
+
+<body class="home-page">
+
+    <!--
+        Input checkbox CSS-only toggle untuk mobile menu & user dropdown
+        Referensi: Felke-Morris Bab 3 (CSS sibling selector)
+    -->
+    <input type="checkbox" id="menu-toggle" hidden>
+    <input type="checkbox" id="user-toggle" hidden>
+
+    <!-- =====================================================
+         NAVBAR - Elemen <nav> HTML5 Semantik
+         Referensi: Felke-Morris Bab 2
+    ===================================================== -->
+    <nav class="navbar" aria-label="Navigasi Utama">
+        <div class="nav-brand">
+            <a href="welcome.html"
+                style="display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;"
+                aria-label="SportHub Arena - Beranda">
+                <!--
+                    alt wajib pada semua <img> - Felke-Morris Bab 4 & 11
+                    width ditetapkan untuk mencegah layout shift
+                -->
+                <img src="logo.png" alt="SportHub Arena Logo" width="50">
+            </a>
+        </div>
+
+        <!-- Nav links - Felke-Morris Bab 2 -->
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="fields.html" class="active">Lapangan</a>
+            <a href="reservasi.html">Reservasi</a>
+            <a href="home.html#lokasi">Lokasi</a>
+            <a href="home.html#promo">Promo</a>
+        </div>
+
+        <div class="nav-actions">
+            <!--
+                User dropdown menu - label terhubung ke #user-toggle
+                Referensi: Felke-Morris Bab 8 (label for)
+            -->
+            <label class="user-menu" for="user-toggle" aria-label="Menu Pengguna">
+                <div class="user-avatar">
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                </div>
+                <span class="user-name">Guest</span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+
+                <div class="dropdown-menu" role="menu">
+                    <a href="#" role="menuitem">
+                        <i class="fas fa-user-circle" aria-hidden="true"></i>
+                        Profil Saya
+                    </a>
+                    <a href="reservasi.html" role="menuitem">
+                        <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                        Reservasi Saya
+                    </a>
+                    <a href="welcome.html" role="menuitem">
+                        <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                        Logout
+                    </a>
+                </div>
+            </label>
+
+            <label class="hamburger" for="menu-toggle" aria-label="Buka Menu Navigasi">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </label>
+        </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" role="navigation" aria-label="Menu Mobile">
+        <a href="home.html">Home</a>
+        <a href="fields.html">Lapangan</a>
+        <a href="reservasi.html">Reservasi</a>
+        <a href="home.html#promo">Promo</a>
+        <a href="welcome.html">Logout</a>
+    </div>
+
+    <!-- =====================================================
+         MAIN - Elemen <main> HTML5 Semantik
+         Referensi: Felke-Morris Bab 2
+    ===================================================== -->
+    <main class="home-main">
+
+        <!-- Header halaman - Felke-Morris Bab 2 (h1, p) -->
+        <header class="page-header">
+            <h1>Daftar Lapangan</h1>
+            <p>Pilih lapangan favorit Anda dan mulai booking</p>
+        </header>
+
+        <!-- =====================================================
+             SECTION: GRID LAPANGAN
+             Setiap lapangan dibungkus <article> (konten mandiri)
+             Referensi: Felke-Morris Bab 2 (<article> element)
+        ===================================================== -->
+        <section class="section" aria-labelledby="daftar-lapangan">
+            <h2 id="daftar-lapangan" class="visually-hidden">Daftar Semua Lapangan</h2>
+
+            <div class="field-grid">
+
+                <!-- ARTICLE 1: Glow Arena Medan - A -->
+                <article class="field-card">
+                    <div class="field-card-img">
+                        <!--
+                            alt mendeskripsikan gambar - Felke-Morris Bab 4 & 11
+                        -->
+                        <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=600&q=80"
+                            alt="Lapangan Futsal Glow Arena Medan A">
+                        <span class="field-badge">Popular</span>
+                        <span class="field-rating">⭐ 4.9</span>
+                        <span class="field-status status-available">🟢 Tersedia</span>
+                    </div>
+
+                    <div class="field-card-body">
+                        <h4>Glow Arena Medan - A</h4>
+                        <p class="field-sport">
+                            <i class="fas fa-running" aria-hidden="true"></i>
+                            Futsal
+                        </p>
+                        <p class="field-location">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            Kec. Medan Baru
+                        </p>
+
+                        <div class="field-card-footer">
+                            <div class="field-price">
+                                <strong>Rp 120.000</strong>
+                                <span>/jam</span>
+                            </div>
+                            <a href="reservasi.html" class="btn-book">Book</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ARTICLE 2: Hoops Central Pro -->
+                <article class="field-card">
+                    <div class="field-card-img">
+                        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80"
+                            alt="Lapangan Basket Hoops Central Pro">
+                        <span class="field-badge">Best Choice</span>
+                        <span class="field-rating">⭐ 4.8</span>
+                        <span class="field-status status-available">🟢 Tersedia</span>
+                    </div>
+
+                    <div class="field-card-body">
+                        <h4>Hoops Central Pro</h4>
+                        <p class="field-sport">
+                            <i class="fas fa-running" aria-hidden="true"></i>
+                            Basket
+                        </p>
+                        <p class="field-location">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            Kec. Medan Kota
+                        </p>
+
+                        <div class="field-card-footer">
+                            <div class="field-price">
+                                <strong>Rp 85.000</strong>
+                                <span>/jam</span>
+                            </div>
+                            <a href="reservasi.html" class="btn-book">Book</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ARTICLE 3: Smash Arena Elite (Dipesan) -->
+                <article class="field-card">
+                    <div class="field-card-img">
+                        <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=600&q=80"
+                            alt="Lapangan Badminton Smash Arena Elite">
+                        <span class="field-badge">Popular</span>
+                        <span class="field-rating">⭐ 5.0</span>
+                        <span class="field-status status-booked">🔴 Dipesan</span>
+                    </div>
+
+                    <div class="field-card-body">
+                        <h4>Smash Arena Elite</h4>
+                        <p class="field-sport">
+                            <i class="fas fa-running" aria-hidden="true"></i>
+                            Badminton
+                        </p>
+                        <p class="field-location">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            Kec. Medan Selayang
+                        </p>
+
+                        <div class="field-card-footer">
+                            <div class="field-price">
+                                <strong>Rp 50.000</strong>
+                                <span>/jam</span>
+                            </div>
+                            <!--
+                                disabled + aria-disabled untuk aksesibilitas
+                                Referensi: Felke-Morris Bab 8 & 11
+                            -->
+                            <button type="button" class="btn-book btn-book-disabled"
+                                disabled aria-disabled="true">
+                                Tidak Tersedia
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ARTICLE 4: Spike Arena Medan (Maintenance) -->
+                <article class="field-card">
+                    <div class="field-card-img">
+                        <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=600&q=80"
+                            alt="Lapangan Voli Spike Arena Medan sedang maintenance">
+                        <span class="field-rating">⭐ 4.7</span>
+                        <span class="field-status status-maintenance">🟡 Maintenance</span>
+                    </div>
+
+                    <div class="field-card-body">
+                        <h4>Spike Arena Medan</h4>
+                        <p class="field-sport">
+                            <i class="fas fa-running" aria-hidden="true"></i>
+                            Voli
+                        </p>
+                        <p class="field-location">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            Kec. Medan Helvetia
+                        </p>
+
+                        <div class="field-card-footer">
+                            <div class="field-price">
+                                <strong>Rp 60.000</strong>
+                                <span>/jam</span>
+                            </div>
+                            <button type="button" class="btn-book btn-book-disabled"
+                                disabled aria-disabled="true">
+                                Maintenance
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================
+         FOOTER - Elemen <footer> HTML5 Semantik
+         Referensi: Felke-Morris Bab 2
+    ===================================================== -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>SportHub Arena</h4>
+                <p>Platform booking olahraga terbaik di Medan.</p>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Navigasi</h4>
+                <a href="home.html">Home</a>
+                <a href="reservasi.html">Reservasi</a>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Kontak</h4>
+                <a href="https://wa.me/628123456789">WhatsApp: +62 812-3456-789</a>
+                <a href="mailto:info@sporthub.com">Email: info@sporthub.com</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 SportHub Arena Medan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- FAB WhatsApp -->
+    <div class="fab-container">
+        <a class="fab-btn"
+            href="https://wa.me/628123456789"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hubungi kami via WhatsApp">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        </a>
+        <span class="fab-tooltip" aria-hidden="true">Chat Support</span>
+    </div>
+
+</body>
+</html>
